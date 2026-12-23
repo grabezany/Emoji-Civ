@@ -351,12 +351,10 @@ const STEPS = [
     c: () => S.era >= 1,
   },
   {
-    u: 1,
     t: 'Build a Quarry ⛏️ and a Sawmill 🪚, then advance to the Town era.',
     c: () => S.era >= 2,
   },
   {
-    u: 1,
     t: 'Build a School 🏫 or Library 📚, then open Research and buy a technology.',
     c: () => nT() >= 1,
   },
@@ -811,7 +809,7 @@ function chk() {
   } else
     msg(
       S.step === TUTN - 1
-        ? '✅ Tutorial complete! Goals with rewards come next.'
+        ? '✅ Tutorial complete! Goals come next.'
         : '✅ Nice!',
     );
   S.step++;
