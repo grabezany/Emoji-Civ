@@ -1,4 +1,5 @@
-```css
+/* ===== Theme colors ===== */
+
 :root {
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
@@ -16,26 +17,28 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #141413;
-    --ink: #ececE8;
+    --ink: #ecece8;
     --mut: #77776f;
     --line: #2a2a27;
     --g: #1c1f1a;
     --water: #1b2630;
     --bld: #2a2a27;
-    --acc: #ececE8;
+    --acc: #ecece8;
   }
 }
 
 :root[data-theme="dark"] {
   --bg: #141413;
-  --ink: #ececE8;
+  --ink: #ecece8;
   --mut: #77776f;
   --line: #2a2a27;
   --g: #1c1f1a;
   --water: #1b2630;
   --bld: #2a2a27;
-  --acc: #ececE8;
+  --acc: #ecece8;
 }
+
+/* ===== Base and layout ===== */
 
 html {
   scroll-padding-top: env(safe-area-inset-top, 0px);
@@ -49,7 +52,11 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 13px/1.4 system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  font:
+    13px/1.4 system-ui,
+    -apple-system,
+    "Helvetica Neue",
+    sans-serif;
   -webkit-user-select: none;
   user-select: none;
 }
@@ -63,7 +70,7 @@ body {
 h1 {
   font-size: 13px;
   font-weight: 500;
-  letter-spacing: .14em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   margin: 0 0 18px;
   display: flex;
@@ -78,6 +85,8 @@ h1 small {
   letter-spacing: 0;
   text-transform: none;
 }
+
+/* ===== Resource bar, goal and messages ===== */
 
 .bar {
   display: flex;
@@ -96,6 +105,28 @@ h1 small {
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
+
+#msg {
+  min-height: 20px;
+  margin: 12px 0;
+  color: var(--mut);
+}
+
+#goal {
+  display: none;
+  margin: -6px 0 14px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  line-height: 1.7;
+}
+
+#goal button {
+  padding: 0;
+  border: 0;
+}
+
+/* ===== Map tiles and people ===== */
 
 .mapw {
   position: relative;
@@ -127,7 +158,9 @@ h1 small {
   align-items: center;
   justify-content: center;
   font-size: 2.3cqw;
-  transition: left 1.4s linear, top 1.4s linear;
+  transition:
+    left 1.4s linear,
+    top 1.4s linear;
   z-index: 2;
 }
 
@@ -140,23 +173,6 @@ h1 small {
   color: var(--mut);
 }
 
-#trade {
-  border-top: 1px solid var(--line);
-  padding-top: 6px;
-  margin-bottom: 14px;
-}
-
-#trade h4 {
-  margin: 10px 0 2px;
-  font-weight: 500;
-}
-
-#trade .row {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-
 .t {
   aspect-ratio: 1;
   display: flex;
@@ -167,7 +183,7 @@ h1 small {
   cursor: pointer;
   line-height: 1;
   background: var(--g);
-  transition: background .15s;
+  transition: background 0.15s;
 }
 
 .t:hover {
@@ -184,11 +200,11 @@ h1 small {
 }
 
 .t.stump {
-  opacity: .35;
+  opacity: 0.35;
 }
 
 .t span {
-  filter: saturate(.7);
+  filter: saturate(0.7);
 }
 
 .t[data-l]::after {
@@ -200,8 +216,10 @@ h1 small {
   color: var(--mut);
 }
 
+/* ===== Animations ===== */
+
 .t.fire span {
-  animation: fl .6s infinite alternate;
+  animation: fl 0.6s infinite alternate;
 }
 
 @keyframes fl {
@@ -211,7 +229,7 @@ h1 small {
 }
 
 .t.pop span {
-  animation: pp .25s;
+  animation: pp 0.25s;
 }
 
 @keyframes pp {
@@ -220,11 +238,7 @@ h1 small {
   }
 }
 
-#msg {
-  min-height: 20px;
-  margin: 12px 0;
-  color: var(--mut);
-}
+/* ===== Buttons, toolbar and building menu ===== */
 
 .tools,
 .pal {
@@ -256,11 +270,11 @@ button.sel {
 }
 
 button.no {
-  opacity: .4;
+  opacity: 0.4;
 }
 
 button.lock {
-  opacity: .25;
+  opacity: 0.25;
 }
 
 .pal {
@@ -299,9 +313,46 @@ button.lock {
 
 #era.no,
 #era:disabled {
-  opacity: .35;
+  opacity: 0.35;
   border-bottom-color: transparent;
 }
+
+/* ===== Trade and research panels ===== */
+
+#trade {
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+  margin-bottom: 14px;
+}
+
+#trade h4 {
+  margin: 10px 0 2px;
+  font-weight: 500;
+}
+
+#trade .row {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+#tech {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  margin-bottom: 14px;
+}
+
+#tech .row {
+  display: flex;
+  gap: 4px 22px;
+  flex-wrap: wrap;
+}
+
+#tech .done {
+  color: var(--ink);
+}
+
+/* ===== Tooltip ===== */
 
 #tip {
   position: fixed;
@@ -356,4 +407,3 @@ button.lock {
   padding-top: 8px;
   border-top: 1px solid var(--line);
 }
-```
